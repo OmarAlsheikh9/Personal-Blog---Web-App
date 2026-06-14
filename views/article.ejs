@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= article.title %> — Personal Blog</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a class="nav-brand" href="/">Personal <span>Blog</span></a>
+      <a class="nav-link" href="/admin">Admin</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <a class="back-link" href="/">← Back to all articles</a>
+
+    <div class="article-header">
+      <h1><%= article.title %></h1>
+      <p class="article-meta">
+        <%= new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+      </p>
+    </div>
+
+    <div class="article-body">
+      <%- article.content.split('\n').map(p => `<p>${p}</p>`).join('') %>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <%= new Date().getFullYear() %> Personal Blog
+    </div>
+  </footer>
+
+</body>
+</html>

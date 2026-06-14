@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "title": "My first article 123",
+    "content": "Lorem ipsum...",
+    "date": "2024-08-30"
+  },
+  {
+    "id": 2,
+    "title": "test1",
+    "date": "2026-06-14",
+    "content": "content 1"
+  }
+]

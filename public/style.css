@@ -1,0 +1,381 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap");
+
+/* ── Tokens ── */
+:root {
+  --ink: #1a1a1a;
+  --ink-light: #6b6b6b;
+  --ink-faint: #b0b0b0;
+  --paper: #faf9f7;
+  --paper-2: #f0ede8;
+  --accent: #c0392b;
+  --border: #e0dbd4;
+  --radius: 6px;
+  --max: 720px;
+  --font-head: "Lora", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Layout ── */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Nav ── */
+nav {
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  margin-bottom: 3rem;
+}
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.nav-brand span {
+  color: var(--accent);
+}
+.nav-link {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius);
+  transition: all 0.15s;
+}
+.nav-link:hover {
+  border-color: var(--ink-light);
+  color: var(--ink);
+}
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 5rem;
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+/* ─────────────────────────────────────────
+   HOME PAGE
+───────────────────────────────────────── */
+.home-header {
+  margin-bottom: 2.5rem;
+}
+.home-header h1 {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+.home-header p {
+  color: var(--ink-light);
+  font-size: 0.95rem;
+}
+
+.article-list {
+  list-style: none;
+}
+.article-list li {
+  border-top: 1px solid var(--border);
+}
+.article-list li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.article-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  transition: color 0.15s;
+}
+.article-list a:hover .article-title {
+  color: var(--accent);
+}
+.article-title {
+  font-size: 0.975rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.article-date {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   ARTICLE PAGE
+───────────────────────────────────────── */
+.article-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.article-header h1 {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+.article-meta {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+}
+.article-body {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #2d2d2d;
+}
+.article-body p + p {
+  margin-top: 1.25rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  margin-bottom: 2rem;
+  transition: color 0.15s;
+}
+.back-link:hover {
+  color: var(--ink);
+}
+
+/* ─────────────────────────────────────────
+   ADMIN — DASHBOARD
+───────────────────────────────────────── */
+.admin-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+.admin-header h1 {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.btn {
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+  font-family: var(--font-body);
+}
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-primary:hover {
+  opacity: 0.85;
+}
+.btn-danger {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.btn-danger:hover {
+  background: #fdf0ef;
+  border-color: var(--accent);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  color: var(--ink);
+  border-color: var(--ink-light);
+}
+
+.admin-list {
+  list-style: none;
+}
+.admin-list li {
+  border-top: 1px solid var(--border);
+}
+.admin-list li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.admin-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.admin-list-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.admin-list-title {
+  font-size: 0.975rem;
+  font-weight: 500;
+}
+.admin-list-date {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+.admin-list-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   FORMS (new + edit)
+───────────────────────────────────────── */
+.form-header {
+  margin-bottom: 2rem;
+}
+.form-header h1 {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-light);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--ink-light);
+}
+.form-group textarea {
+  min-height: 280px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* ─────────────────────────────────────────
+   LOGIN PAGE
+───────────────────────────────────────── */
+.login-wrap {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2.5rem 2rem;
+}
+.login-box h1 {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.login-box p {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  margin-bottom: 1.75rem;
+}
+.error-msg {
+  background: #fdf0ef;
+  border: 1px solid #f5c6c3;
+  color: var(--accent);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ─────────────────────────────────────────
+  RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 600px) {
+  .home-header h1 {
+    font-size: 1.5rem;
+  }
+  .article-header h1 {
+    font-size: 1.5rem;
+  }
+  .article-list a {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .admin-list-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
